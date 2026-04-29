@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 100px; /* výška headeru */
+}
+
+header {
+    height: 100px;
+    width: 100%;
+    background-color: white;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+header .menu {
+    list-style: none;
+    padding: 0;
+}
+
+/* NAV WRAPPER (původně .wrapper) */
+
+header .nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    height: 100%;
+    width: 100%;
+    max-width: 1800px;
+    margin: auto;
+    padding: 0 36px;
+}
+
+/* LOGO */
+
+header .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+header .logo img {
+    max-height: 90%;
+    width: auto;
+}
+
+/* HAMBURGER */
+
+header .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 35px;
+    justify-content: center;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 100;
+}
+
+header .hamburger span {
+    border: 2px solid black;
+    border-radius: 10px;
+    height: 2px;
+    width: 100%;
+    opacity: 1;
+    transition: ease .3s all;
+}
+
+/* NAV MOBILE (původně nav → nyní .menu) */
+
+header .menu {
+    position: absolute;
+    background-color: white;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    height: 100vh;
+    width: 100%;
+    margin: 0 -36px;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 36px;
+
+    right: -100%;
+    transition: ease .5s all;
+}
+
+@media only screen and (min-width: 600px) {
+    header .menu {
+        width: 50%;
+    }
+}
+
+header .menu a {
+    font-size: 23px;
+    font-weight: 600;
+    text-decoration: none;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAV ACTIVE */
+
+header .menu.active {
+    transform: translateX(-108%);
+}
+
+@media only screen and (min-width: 600px) {
+    header .menu.active {
+        transform: translateX(-209%);
+    }
+}
+
+/* HAMBURGER ACTIVE ANIMACE */
+
+header .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+header .hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+header .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* DESKTOP NAV */
+
+@media only screen and (min-width: 768px) {
+
+    header .hamburger {
+        display: none;
+    }
+
+    header .menu {
+        display: flex;
+        justify-content: flex-end;
+        gap: 36px;
+        align-items: center;
+        position: relative;
+        background: none;
+        box-shadow: none;
+        flex-direction: row;
+        padding-right: 36px;
+        height: auto;
+        width: auto;
+        margin: 0;
+        right: 0;
+        transform: none;
+    }
+
+    header .menu a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: 500;
+        font-size: 21px;
+        font-family: Arial, Helvetica, sans-serif;
+        transition: ease .3s all;
+    }
+
+    header .menu a:hover {
+        color: red;
+        transform: scale(1.04);
+    }
+}
